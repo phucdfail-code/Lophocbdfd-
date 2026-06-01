@@ -1,0 +1,92 @@
+<!DOCTYPE html><html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Lớp học BDFD - Phucdfail</title>
+<style>
+body{font-family:Arial;background:#0f0f0f;color:white;margin:0}
+header{padding:20px;background:#1a1a1a;text-align:center;font-size:22px;font-weight:bold}
+input{width:90%;padding:10px;margin:15px auto;display:block;border-radius:8px;border:none}
+.container{padding:10px}
+.card{background:#1e1e1e;margin:10px 0;padding:10px;border-radius:10px}
+pre{background:#000;padding:10px;border-radius:8px;overflow:auto}
+button{padding:5px 10px;margin-top:5px;border:none;border-radius:6px;background:#00c896;color:white;cursor:pointer}
+.category{color:#00c896;font-weight:bold;margin-top:25px;font-size:18px}
+.desc{color:#aaa;font-size:13px;margin-top:5px;line-height:1.4}
+</style>
+</head>
+<body><header>📚 Lớp học BDFD - Phucdfail</header>
+<input id="search" placeholder="Tìm lệnh BDFD..." onkeyup="search()"><div class="container" id="content"><div class="category">🔧 BASIC</div>
+<div class="card"><h3>Ping</h3><div class="desc">Trả về ping bot</div><pre id="c1">$reply[Pong! $pingms ms]</pre><button onclick="copy('c1')">Copy</button></div>
+<div class="card"><h3>Send Message</h3><div class="desc">Gửi tin nhắn</div><pre id="c2">$sendMessage[Hello]</pre><button onclick="copy('c2')">Copy</button></div>
+<div class="card"><h3>DM</h3><div class="desc">Gửi DM</div><pre id="c3">$dm[$mentioned[1];Hello]</pre><button onclick="copy('c3')">Copy</button></div>
+<div class="card"><h3>Edit Message</h3><div class="desc">Sửa tin nhắn</div><pre id="c4">$editMessage[$messageID;Updated]</pre><button onclick="copy('c4')">Copy</button></div>
+<div class="card"><h3>Delete Message</h3><div class="desc">Xóa tin nhắn</div><pre id="c5">$deleteMessage[$messageID]</pre><button onclick="copy('c5')">Copy</button></div>
+<div class="card"><h3>Say Embed</h3><div class="desc">Gửi embed cơ bản</div><pre id="c200">$title[Test]\n$description[Hello]</pre><button onclick="copy('c200')">Copy</button></div><div class="category">🛡 MODERATION</div>
+<div class="card"><h3>Ban</h3><div class="desc">Cấm user</div><pre id="c6">$ban[$guildID;$mentioned[1];0;Spam]</pre><button onclick="copy('c6')">Copy</button></div>
+<div class="card"><h3>Unban</h3><div class="desc">Bỏ cấm</div><pre id="c7">$unban[$guildID;$mentioned[1]]</pre><button onclick="copy('c7')">Copy</button></div>
+<div class="card"><h3>Kick</h3><div class="desc">Kick user</div><pre id="c8">$kick[$mentioned[1]]</pre><button onclick="copy('c8')">Copy</button></div>
+<div class="card"><h3>Timeout</h3><div class="desc">Mute user</div><pre id="c9">$timeout[$mentioned[1];10m]</pre><button onclick="copy('c9')">Copy</button></div>
+<div class="card"><h3>Clear</h3><div class="desc">Xóa chat</div><pre id="c10">$clear[10]</pre><button onclick="copy('c10')">Copy</button></div>
+<div class="card"><h3>Lock Channel</h3><div class="desc">Khóa kênh</div><pre id="c38">$lockChannel</pre><button onclick="copy('c38')">Copy</button></div>
+<div class="card"><h3>Unlock Channel</h3><div class="desc">Mở khóa</div><pre id="c39">$unlockChannel</pre><button onclick="copy('c39')">Copy</button></div>
+<div class="card"><h3>Warn</h3><div class="desc">Cảnh báo</div><pre id="c40">$setUserVar[warn;$sum[$getUserVar[warn];1]]</pre><button onclick="copy('c40')">Copy</button></div>
+<div class="card"><h3>Mute</h3><div class="desc">Mute user</div><pre id="c201">$mute[$mentioned[1]]</pre><button onclick="copy('c201')">Copy</button></div>
+<div class="card"><h3>Unmute</h3><div class="desc">Unmute user</div><pre id="c202">$unmute[$mentioned[1]]</pre><button onclick="copy('c202')">Copy</button></div><div class="category">👤 USER</div>
+<div class="card"><h3>Username</h3><div class="desc">Tên user</div><pre id="c11">$username</pre><button onclick="copy('c11')">Copy</button></div>
+<div class="card"><h3>User ID</h3><div class="desc">ID user</div><pre id="c12">$userID</pre><button onclick="copy('c12')">Copy</button></div>
+<div class="card"><h3>Avatar</h3><div class="desc">Ảnh avatar</div><pre id="c13">$userAvatar[$mentioned[1;$authorID]]</pre><button onclick="copy('c13')">Copy</button></div>
+<div class="card"><h3>User Tag</h3><div class="desc">Tag user</div><pre id="c41">$userTag</pre><button onclick="copy('c41')">Copy</button></div>
+<div class="card"><h3>Bot Check</h3><div class="desc">Kiểm tra bot</div><pre id="c42">$isBot[$mentioned[1]]</pre><button onclick="copy('c42')">Copy</button></div>
+<div class="card"><h3>Online Status</h3><div class="desc">Trạng thái user</div><pre id="c203">$status[$mentioned[1]]</pre><button onclick="copy('c203')">Copy</button></div><div class="category">💰 ECONOMY</div>
+<div class="card"><h3>Set Cash</h3><pre id="c14">$setUserVar[cash;100]</pre><button onclick="copy('c14')">Copy</button></div>
+<div class="card"><h3>Get Cash</h3><pre id="c15">$getUserVar[cash]</pre><button onclick="copy('c15')">Copy</button></div>
+<div class="card"><h3>Add Cash</h3><pre id="c16">$sum[$getUserVar[cash];50]</pre><button onclick="copy('c16')">Copy</button></div>
+<div class="card"><h3>Daily</h3><pre id="c17">$setUserVar[cash;$sum[$getUserVar[cash];500]]</pre><button onclick="copy('c17')">Copy</button></div>
+<div class="card"><h3>Remove Cash</h3><pre id="c43">$sub[$getUserVar[cash];50]</pre><button onclick="copy('c43')">Copy</button></div>
+<div class="card"><h3>Leaderboard</h3><pre id="c44">$leaderboard[cash;desc]</pre><button onclick="copy('c44')">Copy</button></div>
+<div class="card"><h3>Work</h3><pre id="c204">$setUserVar[cash;$sum[$getUserVar[cash];200]]</pre><button onclick="copy('c204')">Copy</button></div>
+<div class="card"><h3>Rob</h3><pre id="c205">$random[1;1000]</pre><button onclick="copy('c205')">Copy</button></div><div class="category">🎨 EMBED</div>
+<div class="card"><h3>Title</h3><pre id="c18">$title[Hello]</pre><button onclick="copy('c18')">Copy</button></div>
+<div class="card"><h3>Description</h3><pre id="c19">$description[Text]</pre><button onclick="copy('c19')">Copy</button></div>
+<div class="card"><h3>Color</h3><pre id="c20">$color[RED]</pre><button onclick="copy('c20')">Copy</button></div>
+<div class="card"><h3>Image</h3><pre id="c21">$image[URL]</pre><button onclick="copy('c21')">Copy</button></div>
+<div class="card"><h3>Footer</h3><pre id="c45">$footer[Phucdfail]</pre><button onclick="copy('c45')">Copy</button></div>
+<div class="card"><h3>Author</h3><pre id="c206">$author[Bot]</pre><button onclick="copy('c206')">Copy</button></div><div class="category">⚙ UTILITY</div>
+<div class="card"><h3>Server Name</h3><pre id="c22">$serverName</pre><button onclick="copy('c22')">Copy</button></div>
+<div class="card"><h3>Member Count</h3><pre id="c23">$memberCount</pre><button onclick="copy('c23')">Copy</button></div>
+<div class="card"><h3>Channel ID</h3><pre id="c24">$channelID</pre><button onclick="copy('c24')">Copy</button></div>
+<div class="card"><h3>Server ID</h3><pre id="c46">$serverID</pre><button onclick="copy('c46')">Copy</button></div>
+<div class="card"><h3>Ping API</h3><pre id="c47">$pingms</pre><button onclick="copy('c47')">Copy</button></div>
+<div class="card"><h3>Invite</h3><pre id="c207">$createInvite</pre><button onclick="copy('c207')">Copy</button></div><div class="category">🔘 BUTTON & MENU</div>
+<div class="card"><h3>Button</h3><pre id="c25">$addButton[false;id;Click;primary]</pre><button onclick="copy('c25')">Copy</button></div>
+<div class="card"><h3>Select Menu</h3><pre id="c26">$addSelectMenu[test;1;1;Choose]</pre><button onclick="copy('c26')">Copy</button></div>
+<div class="card"><h3>Action Row</h3><pre id="c48">$addActionRow</pre><button onclick="copy('c48')">Copy</button></div><div class="category">📊 LEVEL</div>
+<div class="card"><h3>Set XP</h3><pre id="c27">$setUserVar[xp;100]</pre><button onclick="copy('c27')">Copy</button></div>
+<div class="card"><h3>Get XP</h3><pre id="c28">$getUserVar[xp]</pre><button onclick="copy('c28')">Copy</button></div>
+<div class="card"><h3>Add XP</h3><pre id="c49">$sum[$getUserVar[xp];10]</pre><button onclick="copy('c49')">Copy</button></div>
+<div class="card"><h3>Rank</h3><pre id="c208">$leaderboard[xp]</pre><button onclick="copy('c208')">Copy</button></div><div class="category">🎫 TICKET</div>
+<div class="card"><h3>Create Ticket</h3><pre id="c29">$createChannel[ticket-$username;text]</pre><button onclick="copy('c29')">Copy</button></div>
+<div class="card"><h3>Close Ticket</h3><pre id="c50">$deleteChannel[$channelID]</pre><button onclick="copy('c50')">Copy</button></div>
+<div class="card"><h3>Ticket Panel</h3><pre id="c209">$sendMessage[Ticket system]</pre><button onclick="copy('c209')">Copy</button></div><div class="category">🎉 GIVEAWAY</div>
+<div class="card"><h3>Giveaway Start</h3><pre id="c51">$giveaway[Prize;10m]</pre><button onclick="copy('c51')">Copy</button></div>
+<div class="card"><h3>End Giveaway</h3><pre id="c210">$endGiveaway</pre><button onclick="copy('c210')">Copy</button></div><div class="category">🎭 ROLE</div>
+<div class="card"><h3>Add Role</h3><pre id="c52">$addRole[$mentioned[1];ROLE_ID]</pre><button onclick="copy('c52')">Copy</button></div>
+<div class="card"><h3>Remove Role</h3><pre id="c53">$removeRole[$mentioned[1];ROLE_ID]</pre><button onclick="copy('c53')">Copy</button></div>
+<div class="card"><h3>Has Role</h3><pre id="c211">$hasRole[$mentioned[1];ROLE_ID]</pre><button onclick="copy('c211')">Copy</button></div><div class="category">🎵 MUSIC</div>
+<div class="card"><h3>Play</h3><pre id="c54">$playTrack[URL]</pre><button onclick="copy('c54')">Copy</button></div>
+<div class="card"><h3>Skip</h3><pre id="c55">$skipTrack</pre><button onclick="copy('c55')">Copy</button></div>
+<div class="card"><h3>Pause</h3><pre id="c56">$pauseTrack</pre><button onclick="copy('c56')">Copy</button></div>
+<div class="card"><h3>Resume</h3><pre id="c212">$resumeTrack</pre><button onclick="copy('c212')">Copy</button></div><div class="category">📡 API / JSON</div>
+<div class="card"><h3>HTTP Request</h3><pre id="c57">$httpRequest[https://api.example.com]</pre><button onclick="copy('c57')">Copy</button></div>
+<div class="card"><h3>JSON Parse</h3><pre id="c58">$jsonParse[{}]</pre><button onclick="copy('c58')">Copy</button></div><div class="category">🎲 EXTRA</div>
+<div class="card"><h3>Random</h3><pre id="c59">$random[1;10]</pre><button onclick="copy('c59')">Copy</button></div>
+<div class="card"><h3>If Condition</h3><pre id="c60">$onlyIf[$mentioned[1]!=;Missing user]</pre><button onclick="copy('c60')">Copy</button></div>
+<div class="card"><h3>Math</h3><pre id="c61">$sum[5;10]</pre><button onclick="copy('c61')">Copy</button></div>
+<div class="card"><h3>Sub</h3><pre id="c62">$sub[10;5]</pre><button onclick="copy('c62')">Copy</button></div>
+<div class="card"><h3>Multiply</h3><pre id="c213">$multi[5;5]</pre><button onclick="copy('c213')">Copy</button></div>
+<div class="card"><h3>Divide</h3><pre id="c214">$divide[10;2]</pre><button onclick="copy('c214')">Copy</button></div>
+<div class="card"><h3>Round</h3><pre id="c215">$round[10.5]</pre><button onclick="copy('c215')">Copy</button></div></div><script>
+function copy(id){navigator.clipboard.writeText(document.getElementById(id).innerText)}
+function search(){let input=document.getElementById('search').value.toLowerCase();let cards=document.querySelectorAll('.card');cards.forEach(c=>{c.style.display=c.innerText.toLowerCase().includes(input)?'block':'none'})}
+</script></body>
+                                                                                                            </html>
